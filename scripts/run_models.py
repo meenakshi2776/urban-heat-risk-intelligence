@@ -29,7 +29,6 @@ def models():
 def feature_sets(d, season, feat_cols):
     nd = f"ndvi_{season}"
     sat = [nd] + [c for c in feat_cols if c.startswith(("nb1km_ndvi_", "nb3km_ndvi_")) and c.endswith(season)]
-    other_ndvi = [c for c in feat_cols if "_ndvi_" in c and c not in sat]
     base = [c for c in feat_cols if "_ndvi_" not in c] + OWN_LC + OWN_OTHER
     return {"A_with_satellite_greenness": base + sat,
             "B_without_satellite_greenness": base,

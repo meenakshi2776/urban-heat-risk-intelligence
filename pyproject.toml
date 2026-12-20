@@ -1,3 +1,11 @@
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 200
+# The *_cell.py files are fragments that notebooks paste into a cell after their own imports, so they are not standalone scripts.
+extend-exclude = ["scripts/*_cell.py"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]

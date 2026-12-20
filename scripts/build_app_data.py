@@ -3,7 +3,7 @@ Run after build_vulnerability.py and model_explain.py."""
 import json, shutil
 from datetime import date
 from pathlib import Path
-import numpy as np, pandas as pd
+import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 P, OUT = ROOT / "data/processed", ROOT / "app_data"
 OUT.mkdir(exist_ok=True)

@@ -1,7 +1,6 @@
 """SHAP importances and Phase 7 figures. Run after scripts/run_models.py."""
 import json, sys
 from pathlib import Path
-import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd, shap
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,4 +1,3 @@
-import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 from app import common as C

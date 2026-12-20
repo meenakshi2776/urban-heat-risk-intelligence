@@ -197,7 +197,6 @@ def draw_map(df, rgba, tip, height=560, key=None, focus=None):
 
 def tip_series(df, rows):
     """rows = [(label, column, format)] -> an HTML string for every cell."""
-    parts = [f"<b>Cell {{}}</b>"]
     out = pd.Series("<b>Cell</b> " + df.cell_id.astype(str), index=df.index)
     for label, col, fmt in rows:
         vals = df[col]

@@ -19,8 +19,8 @@ rows = []
 for m in MN:
     r = R[f"{sn}|{fs}|{m}"]; p = r["pooled"]; h = r["hot_mean"]
     rows.append({"Model": MN[m], "R2": round(p["r2"], 2), "R2 range over folds": f"{r['r2_fold_min']:.2f} to {r['r2_fold_max']:.2f}", "MAE (C)": round(p["mae"], 2), "RMSE (C)": round(p["rmse"], 2),
-                 "Hot precision": "-" if m == "mean_baseline" else round(h["precision"], 2), "Hot recall": "-" if m == "mean_baseline" else round(h["recall"], 2),
-                 "Hot F1": "-" if m == "mean_baseline" else round(h["f1"], 2), "ROC-AUC": "-" if m == "mean_baseline" else round(h["roc_auc"], 2)})
+                 "Hot precision": float("nan") if m == "mean_baseline" else round(h["precision"], 2), "Hot recall": float("nan") if m == "mean_baseline" else round(h["recall"], 2),
+                 "Hot F1": float("nan") if m == "mean_baseline" else round(h["f1"], 2), "ROC-AUC": float("nan") if m == "mean_baseline" else round(h["roc_auc"], 2)})
 tab = pd.DataFrame(rows)
 st.subheader(f"{C.SEASON_LABEL[sn]}")
 st.dataframe(tab, hide_index=True, width="stretch")

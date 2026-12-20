@@ -9,7 +9,6 @@ import numpy as np
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from urban_heat.analysis import eda
 from urban_heat.visualisation import figures as F
 
 F.style()

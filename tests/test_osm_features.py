@@ -1,5 +1,4 @@
 import geopandas as gpd
-import numpy as np
 from shapely.affinity import translate
 from shapely.geometry import LineString, Point, box
 

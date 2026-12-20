@@ -1,7 +1,7 @@
 """Phase 6 report on the OSM features -> data/processed/osm_report.json"""
 import json
 from pathlib import Path
-import numpy as np, pandas as pd
+import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 t = pd.read_parquet(ROOT / "data/processed/cells.parquet", columns=["cell_id", "in_boundary", "pop_2026", "lc_built_up"])
 f = pd.read_parquet(ROOT / "data/processed/features.parquet")
