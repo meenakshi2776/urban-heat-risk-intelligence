@@ -1,0 +1,12 @@
+project: urban-heat-risk-intelligence
+study_area:
+  name: Hyderabad, Telangana, India
+  boundary_file: null        # decided and sourced in Phase 2
+  boundary_status: undecided
+crs:
+  storage: EPSG:4326         # longitude/latitude, for web maps and exchange
+  analysis: EPSG:32644       # UTM zone 44N, metres, for distances and areas
+paths:
+  raw: data/raw              # never modified after download
+  interim: data/interim
+  processed: data/processed

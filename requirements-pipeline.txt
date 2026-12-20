@@ -1,0 +1,14 @@
+# Data processing, modelling and testing (run offline, not on the web host)
+-r requirements.txt
+rasterio>=1.4
+shapely>=2.0
+pyproj>=3.7
+xarray>=2024.10
+rioxarray>=0.18
+rasterstats>=0.20
+scikit-learn>=1.5
+xgboost-cpu>=2.1
+shap>=0.46
+matplotlib>=3.9
+reportlab>=4.2
+pytest>=8
