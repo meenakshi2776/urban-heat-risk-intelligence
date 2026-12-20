@@ -5,8 +5,8 @@ study_area:
   # Generous rectangle for downloading only (min lon, min lat, max lon, max lat).
   # It is NOT the study boundary; rasters get clipped once an outline is sourced.
   download_bbox: [78.15, 17.15, 78.80, 17.75]
-  boundary_file: null        # decided and sourced in Phase 2
-  boundary_status: area chosen, outline file not yet sourced
+  boundary_file: data/processed/boundary_approx.geojson
+  boundary_status: APPROXIMATE. OSM union of Hyderabad level 8 and two districts, about 1501 sq km (73% of 2053). Replace when an official outline is available.
 crs:
   storage: EPSG:4326         # longitude/latitude, for web maps and exchange
   analysis: EPSG:32644       # UTM zone 44N, metres, for distances and areas
