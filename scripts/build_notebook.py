@@ -141,6 +141,8 @@ json.dump({"crs": grid["crs"], "cell_m": 300, "left": t.c, "top": t.f,
            "bbox": BBOX, "months": "March-May"}, open("grid.json", "w"))
 with zipfile.ZipFile("landsat_years.zip", "w") as z:
     z.write("grid.json")
+    if os.path.exists("skipped.json"):
+        z.write("skipped.json")
     for year in range(2014, 2027):
         if os.path.exists(f"cells_{year}.npz"):
             z.write(f"cells_{year}.npz")
@@ -152,7 +154,8 @@ nb = nbf.v4.new_notebook()
 nb.cells = [nbf.v4.new_markdown_cell(years_intro),
             nbf.v4.new_code_cell("%pip install -q pystac-client planetary-computer rasterio")]
 retry = (ROOT / "scripts/retry_cell.py").read_text()
-nb.cells += [nbf.v4.new_code_cell(source) for source in (module, retry, years_run, years_export)]
+skip = (ROOT / "scripts/skip_cell.py").read_text()
+nb.cells += [nbf.v4.new_code_cell(source) for source in (module, retry, skip, years_run, years_export)]
 nbf.validate(nb)
 nbf.write(nb, ROOT / "notebooks/02_landsat_yearly.ipynb")
 for source in (years_run, years_export):
