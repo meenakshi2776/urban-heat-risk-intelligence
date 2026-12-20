@@ -151,7 +151,8 @@ files.download("landsat_years.zip")'''
 nb = nbf.v4.new_notebook()
 nb.cells = [nbf.v4.new_markdown_cell(years_intro),
             nbf.v4.new_code_cell("%pip install -q pystac-client planetary-computer rasterio")]
-nb.cells += [nbf.v4.new_code_cell(source) for source in (module, years_run, years_export)]
+retry = (ROOT / "scripts/retry_cell.py").read_text()
+nb.cells += [nbf.v4.new_code_cell(source) for source in (module, retry, years_run, years_export)]
 nbf.validate(nb)
 nbf.write(nb, ROOT / "notebooks/02_landsat_yearly.ipynb")
 for source in (years_run, years_export):
