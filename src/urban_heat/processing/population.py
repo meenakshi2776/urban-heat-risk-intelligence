@@ -42,3 +42,32 @@ def read_window(href, bbox, pad=0.02):
         data[data == nodata] = 0
     data[~np.isfinite(data) | (data < 0)] = 0
     return data, transform
+
+
+def download(urls, path, tries=3):
+    """Download a whole file to disk, trying each address in turn. For servers that
+    do not allow reading part of a file. Prints progress and the reason for any failure."""
+    import time
+
+    import requests
+
+    for attempt in range(tries):
+        for url in urls:
+            try:
+                with requests.get(url, stream=True, timeout=120,
+                                  headers={"User-Agent": "urban-heat-risk-study/0.1"}) as reply:
+                    reply.raise_for_status()
+                    total = int(reply.headers.get("content-length", 0))
+                    done = 0
+                    with open(path, "wb") as handle:
+                        for chunk in reply.iter_content(1 << 20):
+                            handle.write(chunk)
+                            done += len(chunk)
+                    if total and done != total:
+                        raise OSError(f"incomplete download: {done} of {total} bytes")
+                    print(f"downloaded {done / 1e6:.0f} MB from {url.split('/')[2]}")
+                    return path
+            except Exception as error:
+                print(url.split("/")[2], "->", type(error).__name__, str(error)[:150])
+        time.sleep(15 * (attempt + 1))
+    raise RuntimeError("Could not download the file. Copy the lines printed above into the chat.")
