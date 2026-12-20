@@ -47,7 +47,7 @@ print("Chosen:", best, [i.id for i in chosen])'''
 run = '''grid = make_grid(BBOX)
 assets = {name: [i.assets[name].href for i in chosen]
           for name in ["lwir11", "red", "nir08", "qa_pixel"]}
-lst, index = process_scene(assets, grid)
+lst, index, _ = process_scene(assets, grid)
 save_layer("lst_celsius.tif", lst, grid, 100)
 save_layer("ndvi.tif", index, grid, 10000)
 
@@ -91,3 +91,69 @@ nbf.write(nb, ROOT / "notebooks/01_landsat_test_scene.ipynb")
 for source in (module, search, run, export):
     compile(source, "cell", "exec")
 print("notebook built")
+
+years_intro = """# Phase 3: pre-monsoon (March-May) composites, 2014-2026
+Run with **Runtime > Run all**. It may take a while. If it stops partway, run all again:
+finished years are skipped as long as the Colab session is still open.
+Upload `landsat_years.zip` to the chat when it downloads."""
+
+years_run = '''import os, time, zipfile, json
+import planetary_computer, pystac_client
+os.environ.update(GDAL_HTTP_MAX_RETRY="5", GDAL_HTTP_RETRY_DELAY="3",
+                  GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR")
+BBOX = [78.15, 17.15, 78.80, 17.75]
+grid = make_grid(BBOX)
+
+for year in range(2014, 2027):
+    path = f"cells_{year}.npz"
+    if os.path.exists(path):
+        continue
+    start = time.time()
+    # Search inside the loop so that download links are freshly signed
+    catalog = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1",
+                                        modifier=planetary_computer.sign_inplace)
+    items = [i for i in catalog.search(
+        collections=["landsat-c2-l2"], bbox=BBOX, datetime=f"{year}-03-01/{year}-05-31",
+        query={"platform": {"in": ["landsat-8", "landsat-9"]},
+               "eo:cloud_cover": {"lt": 60}}).items()
+        if i.id.endswith("_T1") and "lwir11" in i.assets]
+    groups = {}
+    for i in items:
+        groups.setdefault((i.datetime.date().isoformat(), i.properties["platform"]), []).append(i)
+    if not groups:
+        print(year, "no usable scenes")
+        continue
+    scenes = [process_scene({n: [i.assets[n].href for i in group]
+                             for n in ["lwir11", "red", "nir08", "qa_pixel"]}, grid)
+              for group in groups.values()]
+    lst, index, water, count = composite(scenes)
+    lst_cells, land_share = to_cells(lst)
+    ndvi_cells, _ = to_cells(index)
+    np.savez_compressed(path, lst=lst_cells, ndvi=ndvi_cells, land_share=land_share,
+                        water_share=to_cells(water.astype("float32"))[0],
+                        observations=to_cells(count.astype("float32"))[0],
+                        dates=sorted(k[0] for k in groups))
+    del scenes
+    print(year, f"{len(groups)} dates, {time.time() - start:.0f} s")'''
+
+years_export = '''t = grid["transform"]
+json.dump({"crs": grid["crs"], "cell_m": 300, "left": t.c, "top": t.f,
+           "bbox": BBOX, "months": "March-May"}, open("grid.json", "w"))
+with zipfile.ZipFile("landsat_years.zip", "w") as z:
+    z.write("grid.json")
+    for year in range(2014, 2027):
+        if os.path.exists(f"cells_{year}.npz"):
+            z.write(f"cells_{year}.npz")
+print(f"Zip size: {os.path.getsize('landsat_years.zip') / 1e6:.1f} MB")
+from google.colab import files
+files.download("landsat_years.zip")'''
+
+nb = nbf.v4.new_notebook()
+nb.cells = [nbf.v4.new_markdown_cell(years_intro),
+            nbf.v4.new_code_cell("%pip install -q pystac-client planetary-computer rasterio")]
+nb.cells += [nbf.v4.new_code_cell(source) for source in (module, years_run, years_export)]
+nbf.validate(nb)
+nbf.write(nb, ROOT / "notebooks/02_landsat_yearly.ipynb")
+for source in (years_run, years_export):
+    compile(source, "cell", "exec")
+print("yearly notebook built")

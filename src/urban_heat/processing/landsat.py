@@ -1,5 +1,6 @@
 """Read Landsat 8/9 Collection 2 Level-2 assets onto one 30 m grid and convert units."""
 import math
+import warnings
 
 import numpy as np
 import rasterio
@@ -54,6 +55,10 @@ def is_clear(qa):
     return (qa & BAD_BITS) == 0
 
 
+def is_water(qa):
+    return (qa & (1 << 7)) != 0
+
+
 def ndvi(red, nir):
     """NDVI, left empty where reflectance is negative (not physically meaningful)."""
     total = nir + red
@@ -63,13 +68,14 @@ def ndvi(red, nir):
 
 def process_scene(assets, grid):
     """assets: {"lwir11": [hrefs], "red": [...], "nir08": [...], "qa_pixel": [...]}"""
-    clear = is_clear(mosaic(assets["qa_pixel"], grid, 1))
+    qa = mosaic(assets["qa_pixel"], grid, 1)
+    clear = is_clear(qa)
     lst = to_celsius(mosaic(assets["lwir11"], grid, 0))
     index = ndvi(to_reflectance(mosaic(assets["red"], grid, 0)),
                  to_reflectance(mosaic(assets["nir08"], grid, 0)))
     lst[~clear] = np.nan
     index[~clear] = np.nan
-    return lst, index
+    return lst, index, is_water(qa) & clear
 
 
 def save_layer(path, values, grid, scale):
@@ -79,3 +85,31 @@ def save_layer(path, values, grid, scale):
                        compress="deflate", predictor=2, **grid) as dst:
         dst.write(packed, 1)
         dst.scales = (1 / scale,)
+
+
+def composite(scenes):
+    """Per-pixel median over dates for land pixels. scenes: [(lst, ndvi, water), ...]"""
+    lst = np.stack([s[0] for s in scenes]).astype("float32")
+    index = np.stack([s[1] for s in scenes]).astype("float32")
+    count = np.isfinite(lst).sum(axis=0)
+    # Water = flagged as water in more than half of the clear observations
+    water = np.stack([s[2] for s in scenes]).sum(axis=0) > count / 2
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)  # pixels never clear stay empty
+        lst, index = np.nanmedian(lst, axis=0), np.nanmedian(index, axis=0)
+    lst[water] = np.nan
+    index[water] = np.nan
+    return lst, index, water, count
+
+
+def to_cells(values, size=10):
+    """Mean of each size x size block (10 pixels = 300 m), and the share of pixels used."""
+    height, width = values.shape
+    padded = np.full((math.ceil(height / size) * size, math.ceil(width / size) * size),
+                     np.nan, "float32")
+    padded[:height, :width] = values
+    blocks = padded.reshape(padded.shape[0] // size, size, padded.shape[1] // size, size)
+    used = np.isfinite(blocks).sum(axis=(1, 3))
+    total = np.nansum(blocks, axis=(1, 3))
+    mean = np.where(used > 0, total / np.maximum(used, 1), np.nan)
+    return mean.astype("float32"), (used / size**2).astype("float32")
