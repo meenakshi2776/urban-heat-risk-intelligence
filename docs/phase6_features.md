@@ -57,7 +57,7 @@ Ten features were added (35 in total): `park_share`, `park_share_1km`, `dist_par
 
 ### What the numbers say, and how far to trust them
 - **Park access depends heavily on the size of park you count.** The share of people with a mapped park within about 1 km is 76% if any park counts, 52% if it must fill 5% of a cell, 30% if 10%, and 15% if 25%. No single figure is "the" answer, so the app will show a slider rather than one number.
-- Median distance to any mapped park is 1.1 km in the densest areas and 5.1 km in the sparsest. Dense areas are closer to parks, because few people live in the outskirts.
+- Median distance to the nearest mapped park (of any size) is about 0.3 km in the densest areas (over 15,000 people per km2 within 1 km) and 4.2 km in the sparsest (under 2,000). Most small mapped parks sit inside neighbourhoods; this does not mean they are large or well used.
 - 77% of people live within about 1 km of a mapped hospital or clinic, and 47% within 1 km of a mapped civic building. These counts follow population (r = 0.77 between facility count and population density), so they say little about heat on their own.
 - **Correlations with relative LST are weak** (|r| mostly under 0.25). Mapped parks are small and rare (only 1.7% of cells are 10% or more park), so this data cannot show a park cooling effect at 300 m. The facility and road features mostly act as stand-ins for the dense urban core, and their sign flips between pre-monsoon and post-monsoon, as population density did.
 - **Limits:** OSM is volunteer-mapped and its completeness varies; a mapped park may not be open, shaded or walkable; clinics are under-mapped; "access" here is straight-line distance, not walking time; facility features are not measures of health-care capacity.

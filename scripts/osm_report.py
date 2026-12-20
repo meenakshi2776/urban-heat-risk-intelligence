@@ -29,7 +29,7 @@ N["correlation_with_lst_rel"] = corr
 N["corr_health_count_vs_pop_density"] = round(float(b.health_facilities_2km.corr(b.nb1km_pop_density)), 2)
 N["corr_road_density_vs_built_up_1km"] = round(float(b.major_road_km_per_sqkm.corr(b.nb1km_built_up)), 2)
 # the wealth/density gradient: parks by built-up level
-N["median_dist_park_m_by_density"] = {k: round(float(g.dist_park_m.median())) for k, g in b.groupby(pd.cut(b.nb1km_pop_density, [-1, 2000, 8000, 15000, 1e9], labels=["under 2k", "2k-8k", "8k-15k", "over 15k"]), observed=True)}
+N["median_dist_any_park_m_by_density"] = {k: round(float(g.dist_any_park_m.median())) for k, g in b.groupby(pd.cut(b.nb1km_pop_density, [-1, 2000, 8000, 15000, 1e9], labels=["under 2k", "2k-8k", "8k-15k", "over 15k"]), observed=True)}
 N["people_share_by_density_class_pct"] = {k: round(float(g.pop_2026.sum() / people * 100), 1) for k, g in b.groupby(pd.cut(b.nb1km_pop_density, [-1, 2000, 8000, 15000, 1e9], labels=["under 2k", "2k-8k", "8k-15k", "over 15k"]), observed=True)}
 # how the park figure changes with the smallest park counted (share of a 300 m cell)
 import sys; sys.path.insert(0, str(ROOT / "src"))
