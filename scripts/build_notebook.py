@@ -166,31 +166,7 @@ context_module = (ROOT / "src/urban_heat/processing/context.py").read_text()
 ctx_intro = """# Phase 3: city outlines (OpenStreetMap), land cover and elevation
 Run with **Runtime > Run all**. No account is needed. Upload `context.zip` to the chat when it downloads."""
 
-ctx_osm = '''import json, zipfile, requests, geopandas as gpd, planetary_computer, pystac_client
-BBOX = [78.15, 17.15, 78.80, 17.75]
-grid = make_grid(BBOX)
-south, west, north, east = BBOX[1], BBOX[0], BBOX[3], BBOX[2]
-query = f'[out:json][timeout:180];relation["boundary"="administrative"]["name"~"Hyderabad|Cyberabad|Malkajgiri|Medchal",i]({south},{west},{north},{east});out geom;'
-elements = None
-for url in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]:
-    try:
-        elements = requests.post(url, data={"data": query}, timeout=240).json()["elements"]
-        break
-    except Exception as error:
-        print("Overpass failed at", url, type(error).__name__)
-assert elements is not None, "Overpass not reachable. Copy this message into the chat."
-
-rows = []
-for element in elements:
-    polygon = relation_polygon(element)
-    if polygon is not None:
-        tags = element.get("tags", {})
-        rows.append({"osm_id": element["id"], "name": tags.get("name"), "admin_level": tags.get("admin_level"),
-                     "geometry": polygon})
-outlines = gpd.GeoDataFrame(rows, crs="EPSG:4326")
-outlines["area_km2"] = (outlines.to_crs("EPSG:32644").area / 1e6).round(1)
-print(outlines.drop(columns="geometry").to_string())
-outlines.to_file("osm_candidates.geojson", driver="GeoJSON")'''
+ctx_osm = (ROOT / "scripts/osm_cell.py").read_text()
 
 ctx_raster = '''catalog = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1",
                                     modifier=planetary_computer.sign_inplace)
