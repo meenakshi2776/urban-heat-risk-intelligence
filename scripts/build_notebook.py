@@ -239,3 +239,17 @@ nbf.validate(nb)
 nbf.write(nb, ROOT / "notebooks/04_population.ipynb")
 compile(pop_run, "cell", "exec")
 print("population notebook built")
+
+seasons_module = (ROOT / "src/urban_heat/processing/seasons.py").read_text()
+seasons_run = (ROOT / "scripts/seasons_cell.py").read_text()
+seasons_intro = """# Phase 3b: winter, monsoon and post-monsoon composites, 2019-2026
+Run with **Runtime > Run all**. Finished seasons and years are skipped if you run it again in the same session.
+Upload `seasons.zip` to the chat when it downloads. It needs a long run (possibly 30 to 60 minutes): keep the tab open."""
+nb = nbf.v4.new_notebook()
+nb.cells = [nbf.v4.new_markdown_cell(seasons_intro),
+            nbf.v4.new_code_cell("%pip install -q pystac-client planetary-computer rasterio")]
+nb.cells += [nbf.v4.new_code_cell(src) for src in (module, retry, skip, seasons_module, seasons_run)]
+nbf.validate(nb)
+nbf.write(nb, ROOT / "notebooks/05_seasons.ipynb")
+compile(seasons_run, "cell", "exec")
+print("seasons notebook built")
