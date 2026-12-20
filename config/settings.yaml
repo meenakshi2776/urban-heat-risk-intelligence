@@ -1,8 +1,12 @@
 project: urban-heat-risk-intelligence
 study_area:
-  name: Hyderabad, Telangana, India
+  name: Hyderabad Core Urban Region (GHMC, Cyberabad, Malkajgiri)
+  expected_area_km2: 2053
+  # Generous rectangle for downloading only (min lon, min lat, max lon, max lat).
+  # It is NOT the study boundary; rasters get clipped once an outline is sourced.
+  download_bbox: [78.15, 17.15, 78.80, 17.75]
   boundary_file: null        # decided and sourced in Phase 2
-  boundary_status: undecided
+  boundary_status: area chosen, outline file not yet sourced
 crs:
   storage: EPSG:4326         # longitude/latitude, for web maps and exchange
   analysis: EPSG:32644       # UTM zone 44N, metres, for distances and areas
@@ -10,3 +14,4 @@ paths:
   raw: data/raw              # never modified after download
   interim: data/interim
   processed: data/processed
+grid_cell_m: 300
