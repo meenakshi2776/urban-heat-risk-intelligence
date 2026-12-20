@@ -3,7 +3,7 @@
 A geospatial study of land surface temperature, vegetation and potential heat
 vulnerability in Hyderabad, India.
 
-**Status: Phase 3 (downloading data). Phase 4 complete: all layers combined on one 300 m grid (see docs/phase4_preprocessing.md). Study boundary is an approximation. No model or app yet.**
+**Status: Phase 3 (downloading data). Phase 5 complete: exploratory analysis (see docs/phase5_eda.md). Study boundary is an approximation. No model or app yet.**
 
 ## Terms used here
 - **Land surface temperature (LST):** how hot the ground, roofs and canopy are, as seen by satellite.
