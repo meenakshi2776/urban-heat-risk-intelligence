@@ -71,6 +71,24 @@ def point_count(points_utm, left, top, rows, cols):
     return total
 
 
+def merge_close_points(points_utm, metres=40):
+    """Keep one point for each group of points within `metres` of each other. The same hospital is often
+    mapped twice (a point and a building), and would otherwise be counted twice."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+
+    if len(points_utm) < 2:
+        return points_utm
+    xy = np.c_[points_utm.geometry.x, points_utm.geometry.y]
+    pairs = np.array(sorted(cKDTree(xy).query_pairs(metres)))
+    if len(pairs) == 0:
+        return points_utm
+    n = len(xy)
+    _, label = connected_components(coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(n, n)), directed=False)
+    return points_utm.iloc[np.sort(np.unique(label, return_index=True)[1])]
+
+
 def focal_sum(grid, radius_cells):
     from scipy import ndimage
     return ndimage.convolve(grid, nb.disk(radius_cells), mode="constant", cval=0.0)
@@ -83,12 +101,13 @@ def build_features(parks, roads, facilities, left, top, rows, cols, crs="EPSG:32
     share = area_share(parks, left, top, rows, cols)
     out["park_share"] = share
     out["park_share_1km"] = nb.focal_mean(share.astype("float64"), 3).astype("float32")
-    out["dist_park_m"] = nb.distance_to(share >= 0.1).astype("float32")
+    out["dist_park_m"] = nb.distance_to(share >= 0.1).astype("float32")          # a park of about 1 ha or more in the cell
+    out["dist_any_park_m"] = nb.distance_to(share > 0).astype("float32")         # any mapped park, however small
     length = line_length(roads, left, top, rows, cols)
     out["major_road_km_per_sqkm"] = (length / 1000 / (CELL**2 / 1e6)).astype("float32")
     out["dist_major_road_m"] = nb.distance_to(length > 0).astype("float32")
     for cat in ("health", "civic"):
-        n = point_count(facilities[facilities.category == cat], left, top, rows, cols)
+        n = point_count(merge_close_points(facilities[facilities.category == cat]), left, top, rows, cols)
         out[f"{cat}_facilities_2km"] = focal_sum(n, 7).astype("float32")
         out[f"dist_{cat}_m"] = nb.distance_to(n > 0).astype("float32")
     return out

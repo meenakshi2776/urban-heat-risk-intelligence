@@ -40,3 +40,24 @@ Correlations across boundary cells (a check, not a model; relative temperature a
    surface temperature both come from the same satellite images. With NDVI the model is an estimator; without it, it better shows what planners can change (land cover and surroundings).
 4. `dist_pop_centre_m` is a stand-in for how central a place is and may absorb many effects at once. I will check whether the model leans on it and show results with and without it.
 5. Everything the model learns is an association in these years. It does not predict what a new park would do.
+
+
+## Part 2: OpenStreetMap features (real data, snapshot 20 Dec 2026)
+
+Downloaded in Colab (`06_osm_layers.ipynb`) from Overpass; OSM data timestamp 2026-12-20, licence ODbL 1.0, (c) OpenStreetMap contributors. Raw files are in `data/raw/osm/` (not committed).
+
+| Layer | Objects kept | Notes |
+|---|---|---|
+| Parks and green spaces | 1,671 polygons (27.0 km2 in the download box; 13.7 km2 inside the boundary) | Only 26% are named; the largest is Mahavir Harina Vanasthali National Park (about 14 km2) |
+| Major roads (motorway to secondary, plus links) | 8,562 segments, about 3,350 km | |
+| Hospitals and clinics | 1,532 | 176 pairs lie within 40 m of each other; merged so one place is counted once |
+| Community centres, libraries, town halls, markets | 277 | 12 close pairs merged |
+
+Ten features were added (35 in total): `park_share`, `park_share_1km`, `dist_park_m`, `dist_any_park_m`, `major_road_km_per_sqkm`, `dist_major_road_m`, `health_facilities_2km`, `dist_health_m`, `civic_facilities_2km`, `dist_civic_m`. No missing values inside the boundary. `dist_park_m` measures to a cell that is at least 10% park (about 1 ha); `dist_any_park_m` measures to any mapped park.
+
+### What the numbers say, and how far to trust them
+- **Park access depends heavily on the size of park you count.** The share of people with a mapped park within about 1 km is 76% if any park counts, 52% if it must fill 5% of a cell, 30% if 10%, and 15% if 25%. No single figure is "the" answer, so the app will show a slider rather than one number.
+- Median distance to any mapped park is 1.1 km in the densest areas and 5.1 km in the sparsest. Dense areas are closer to parks, because few people live in the outskirts.
+- 77% of people live within about 1 km of a mapped hospital or clinic, and 47% within 1 km of a mapped civic building. These counts follow population (r = 0.77 between facility count and population density), so they say little about heat on their own.
+- **Correlations with relative LST are weak** (|r| mostly under 0.25). Mapped parks are small and rare (only 1.7% of cells are 10% or more park), so this data cannot show a park cooling effect at 300 m. The facility and road features mostly act as stand-ins for the dense urban core, and their sign flips between pre-monsoon and post-monsoon, as population density did.
+- **Limits:** OSM is volunteer-mapped and its completeness varies; a mapped park may not be open, shaded or walkable; clinics are under-mapped; "access" here is straight-line distance, not walking time; facility features are not measures of health-care capacity.

@@ -48,6 +48,14 @@ def test_build_features_end_to_end():
     roads = gdf([move(LineString([(0, 750), (600, 750)]))]).to_crs("EPSG:4326")
     fac = gdf([move(Point(1050, 150)), move(Point(1060, 160))], category=["health", "civic"]).to_crs("EPSG:4326")
     f = osm.build_features(parks, roads, fac, x0, y0 + 1200, R, C)
-    assert f["park_share"][0, 0] > 0.99 and f["dist_park_m"][0, 0] == 0 and f["dist_park_m"][0, 2] == 600
+    assert f["park_share"][0, 0] > 0.99 and f["dist_park_m"][0, 0] == 0 and f["dist_park_m"][0, 2] == 600 and f["dist_any_park_m"][0, 0] == 0
     assert abs(f["major_road_km_per_sqkm"][1, 0] - 0.3 / 0.09) < 0.15
     assert f["health_facilities_2km"][3, 3] == 1 and f["dist_civic_m"][3, 3] == 0
+
+
+def test_close_points_are_merged_but_far_points_are_kept():
+    pts = gdf([Point(0, 0), Point(10, 5), Point(25, 0), Point(500, 500), Point(900, 900)])
+    kept = osm.merge_close_points(pts, 40)
+    assert len(kept) == 3                                     # first three are one place (chain within 40 m)
+    assert len(osm.merge_close_points(gdf([Point(0, 0)]), 40)) == 1
+    assert len(osm.merge_close_points(gdf([Point(0, 0), Point(1000, 0)]), 40)) == 2
