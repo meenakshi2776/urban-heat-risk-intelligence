@@ -253,3 +253,21 @@ nbf.validate(nb)
 nbf.write(nb, ROOT / "notebooks/05_seasons.ipynb")
 compile(seasons_run, "cell", "exec")
 print("seasons notebook built")
+
+context_module2 = (ROOT / "src/urban_heat/processing/context.py").read_text()
+nb_module = (ROOT / "src/urban_heat/features/neighbourhood.py").read_text()
+osm_module = (ROOT / "src/urban_heat/features/osm.py").read_text()
+# in a notebook the modules share one namespace, so drop the imports between them
+osm_module = "\n".join(l for l in osm_module.splitlines() if not l.startswith(("from urban_heat", "import urban_heat")))
+osm_module = osm_module.replace("nb.disk", "disk").replace("nb.focal_mean", "focal_mean").replace("nb.distance_to", "distance_to")
+osm_run = (ROOT / "scripts/osm_layers_cell.py").read_text()
+osm_intro = """# Phase 6: parks, major roads, health and community facilities (OpenStreetMap)
+Run with **Runtime > Run all**. No account is needed. Upload `osm_features.zip` to the chat when it downloads.
+Data (c) OpenStreetMap contributors, ODbL 1.0."""
+nb = nbf.v4.new_notebook()
+nb.cells = [nbf.v4.new_markdown_cell(osm_intro), nbf.v4.new_code_cell("%pip install -q geopandas requests shapely rasterio scipy")]
+nb.cells += [nbf.v4.new_code_cell(src) for src in (context_module2, nb_module, osm_module, osm_run)]
+nbf.validate(nb)
+nbf.write(nb, ROOT / "notebooks/06_osm_layers.ipynb")
+compile(osm_run, "cell", "exec")
+print("osm notebook built")
