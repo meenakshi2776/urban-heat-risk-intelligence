@@ -12,3 +12,4 @@ data/processed/*
 *.tif
 *.hdf
 *.nc
+!data/processed/boundary_approx.geojson
