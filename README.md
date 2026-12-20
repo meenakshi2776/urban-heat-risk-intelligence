@@ -1,8 +1,8 @@
-# Urban Heat Risk and Cooling Access Intelligence: Hyderabad
+﻿# Urban Heat Risk and Cooling Access Intelligence: Hyderabad
 
 An open-data study and web app on where mid-morning surface heat, crowding and a lack of green cover coincide across the Hyderabad core urban area, built from satellite and map data only.
 
-**Live app:** to be added after deployment. **Run it locally:** see below.
+**Live app:** https://hyderabad-heat-risk.streamlit.app/ (static analysis, not live data; the free host may take a moment to wake up).
 
 ![Relative heat vulnerability by season](docs/figures/fig10_vulnerability.png)
 
@@ -35,22 +35,8 @@ See `docs/data_sources.md` and the Data Sources page of the app. Basemap: CARTO,
 ## Method in short
 300 m grid in UTM 44N, per-season composites with a quality rule, spatial and neighbourhood features, four models (Linear Regression, Random Forest, Gradient Boosting, XGBoost) validated on held-out 12 km blocks with a 3 km buffer, SHAP for explanation, and a weighted percentile index with a weight-sensitivity check. See `docs/architecture.md`.
 
-## Run the app
-```bash
-pip install -r requirements.txt
-streamlit run app/streamlit_app.py
-```
-The app reads the small packed files in `app_data/` (4 MB). Rebuild them with `python scripts/build_app_data.py`.
-
-## Reproduce the analysis
-The downloads run in Google Colab notebooks (`notebooks/`, run in order 01 to 06), because they need access to the data hosts. The processing, features, models and index then run locally:
-```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements-pipeline.txt
-python scripts/check_environment.py
-pytest
-```
-Scripts are listed in `docs/architecture.md`; each phase note says which script produced which result.
+## Documentation
+Each phase has a note in `docs/` (data sources, preprocessing, analysis, features, models, vulnerability index, app, testing) with its numbers and limits. The architecture and scripts are described in `docs/architecture.md`.
 
 ## Layout
 `app/` Streamlit app | `src/urban_heat/` processing, features, analysis, models | `scripts/` pipeline entry points | `notebooks/` Colab download notebooks | `tests/` | `docs/` phase notes and figures | `app_data/` packed data for the app | `config/` settings
