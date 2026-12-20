@@ -29,3 +29,17 @@ official outline replaces it.
 WorldPop R2025A v1 (alpha release, may change), constrained, India, 100 m, 2020 and 2026. Address pattern confirmed from
 WorldPop's directory listings: .../R2025A/{year}/IND/v1/100m/constrained/ind_pop_{year}_CN_100m_R2025A_v1.tif.
 GHSL built-up is not downloaded: its address is unconfirmed, and WorldCover built-up (2021) already covers the need.
+
+## Population results (real data, checked 19 December 2026)
+WorldPop R2025A v1 (alpha), constrained, 100 m, summed to the 300 m grid (225 x 234, same as the other layers).
+
+| Year | People in download window (source) | People on 300 m grid | Highest cell |
+|---|---|---|---|
+| 2020 | 11.63 million | 11.41 million | 1,896 |
+| 2026 | 12.05 million | 11.82 million | 1,956 |
+
+The source figure includes a 0.02 degree margin around the grid, so a 2 percent difference is expected and acceptable.
+Inside the approximate boundary (1,501 sq km): about 8.68 million people in 2026. Median density 2,705 people per sq km;
+90th percentile 15,766; highest cell 21,728. These are modelled estimates, not census counts, and not official ward populations.
+The 2020 to 2026 rise is 3.6 percent. WorldPop adjusts to national totals, so treat it as a model projection and not observed
+local growth. Use the 2026 layer for current exposure.
