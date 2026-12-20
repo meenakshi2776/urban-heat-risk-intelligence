@@ -1,0 +1,111 @@
+{
+ "people": 8680231,
+ "people_with_any_mapped_park_within_1km_pct": 75.9,
+ "people_with_park_of_1ha_or_more_within_1km_pct": 29.9,
+ "people_with_no_mapped_park_within_2km_pct": 8.1,
+ "people_with_no_park_of_1ha_or_more_within_2km_pct": 36.6,
+ "people_with_hospital_or_clinic_within_1km_pct": 77.2,
+ "people_with_civic_building_within_1km_pct": 46.5,
+ "people_with_neither_civic_nor_park_within_1km_pct": 19.5,
+ "cells_with_park_share_over_10pct_pct": 1.7,
+ "park_area_inside_boundary_km2": 13.7,
+ "median_park_share_1km_pct": 0.0,
+ "correlation_with_lst_rel": {
+  "park_share": {
+   "winter": -0.07,
+   "pre_monsoon": -0.06,
+   "monsoon": -0.1,
+   "post_monsoon": -0.07
+  },
+  "park_share_1km": {
+   "winter": -0.06,
+   "pre_monsoon": -0.1,
+   "monsoon": -0.1,
+   "post_monsoon": -0.04
+  },
+  "dist_park_m": {
+   "winter": 0.03,
+   "pre_monsoon": 0.19,
+   "monsoon": 0.04,
+   "post_monsoon": -0.09
+  },
+  "dist_any_park_m": {
+   "winter": 0.04,
+   "pre_monsoon": 0.21,
+   "monsoon": 0.01,
+   "post_monsoon": -0.13
+  },
+  "major_road_km_per_sqkm": {
+   "winter": 0.08,
+   "pre_monsoon": 0.0,
+   "monsoon": 0.13,
+   "post_monsoon": 0.18
+  },
+  "dist_major_road_m": {
+   "winter": -0.02,
+   "pre_monsoon": 0.11,
+   "monsoon": -0.13,
+   "post_monsoon": -0.15
+  },
+  "health_facilities_2km": {
+   "winter": -0.01,
+   "pre_monsoon": -0.23,
+   "monsoon": 0.12,
+   "post_monsoon": 0.22
+  },
+  "dist_health_m": {
+   "winter": -0.09,
+   "pre_monsoon": 0.12,
+   "monsoon": -0.16,
+   "post_monsoon": -0.24
+  },
+  "civic_facilities_2km": {
+   "winter": 0.03,
+   "pre_monsoon": -0.18,
+   "monsoon": 0.15,
+   "post_monsoon": 0.2
+  },
+  "dist_civic_m": {
+   "winter": -0.06,
+   "pre_monsoon": 0.15,
+   "monsoon": -0.08,
+   "post_monsoon": -0.2
+  }
+ },
+ "corr_health_count_vs_pop_density": 0.77,
+ "corr_road_density_vs_built_up_1km": 0.24,
+ "median_dist_any_park_m_by_density": {
+  "under 2k": 4243,
+  "2k-8k": 1082,
+  "8k-15k": 424,
+  "over 15k": 300
+ },
+ "people_share_by_density_class_pct": {
+  "under 2k": 5.1,
+  "2k-8k": 17.5,
+  "8k-15k": 52.6,
+  "over 15k": 24.8
+ },
+ "park_access_sensitivity": {
+  "smallest_park_0.00_of_cell": {
+   "within_1km_pct": 75.9,
+   "none_within_2km_pct": 8.1
+  },
+  "smallest_park_0.02_of_cell": {
+   "within_1km_pct": 69.2,
+   "none_within_2km_pct": 9.7
+  },
+  "smallest_park_0.05_of_cell": {
+   "within_1km_pct": 52.3,
+   "none_within_2km_pct": 16.7
+  },
+  "smallest_park_0.10_of_cell": {
+   "within_1km_pct": 29.9,
+   "none_within_2km_pct": 36.6
+  },
+  "smallest_park_0.25_of_cell": {
+   "within_1km_pct": 14.5,
+   "none_within_2km_pct": 61.7
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "pop_centre_cell": [
+  114.4,
+  119.0
+ ],
+ "pop_centre_utm": [
+  232605.0,
+  1930485.0
+ ],
+ "columns": [
+  "nb1km_built_up",
+  "nb3km_built_up",
+  "nb1km_tree_cover",
+  "nb3km_tree_cover",
+  "nb1km_cropland",
+  "nb3km_cropland",
+  "nb1km_bare_sparse",
+  "nb3km_bare_sparse",
+  "nb1km_water",
+  "nb3km_water",
+  "nb1km_pop_density",
+  "nb3km_pop_density",
+  "nb1km_ndvi_winter",
+  "nb3km_ndvi_winter",
+  "nb1km_ndvi_pre_monsoon",
+  "nb3km_ndvi_pre_monsoon",
+  "nb1km_ndvi_monsoon",
+  "nb3km_ndvi_monsoon",
+  "nb1km_ndvi_post_monsoon",
+  "nb3km_ndvi_post_monsoon",
+  "elev_above_3km_mean",
+  "dist_water_m",
+  "dist_trees_m",
+  "dist_dense_built_m",
+  "dist_pop_centre_m"
+ ],
+ "missing_pct_inside_boundary": {},
+ "ranges_inside_boundary": {
+  "nb1km_built_up": [
+   0.0,
+   0.237,
+   0.994
+  ],
+  "nb3km_built_up": [
+   0.009,
+   0.246,
+   0.92
+  ],
+  "dist_water_m": [
+   0.0,
+   2343.075,
+   7029.225
+  ],
+  "dist_trees_m": [
+   0.0,
+   900.0,
+   4846.648
+  ],
+  "dist_dense_built_m": [
+   0.0,
+   670.82,
+   11403.946
+  ],
+  "dist_pop_centre_m": [
+   106.81,
+   16201.922,
+   35559.098
+  ],
+  "elev_above_3km_mean": [
+   -22.654,
+   -0.832,
+   77.558
+  ]
+ },
+ "correlation_with_lst_rel": {
+  "nb1km_built_up": {
+   "pre_monsoon": -0.18,
+   "monsoon": 0.3
+  },
+  "nb3km_built_up": {
+   "pre_monsoon": -0.24,
+   "monsoon": 0.18
+  },
+  "nb1km_tree_cover": {
+   "pre_monsoon": -0.38,
+   "monsoon": -0.43
+  },
+  "nb3km_tree_cover": {
+   "pre_monsoon": -0.36,
+   "monsoon": -0.24
+  },
+  "nb1km_cropland": {
+   "pre_monsoon": 0.15,
+   "monsoon": -0.05
+  },
+  "nb3km_cropland": {
+   "pre_monsoon": 0.23,
+   "monsoon": -0.06
+  },
+  "nb1km_bare_sparse": {
+   "pre_monsoon": 0.17,
+   "monsoon": 0.14
+  },
+  "nb3km_bare_sparse": {
+   "pre_monsoon": 0.15,
+   "monsoon": 0.06
+  },
+  "nb1km_water": {
+   "pre_monsoon": -0.26,
+   "monsoon": -0.13
+  },
+  "nb3km_water": {
+   "pre_monsoon": -0.11,
+   "monsoon": 0.0
+  },
+  "nb1km_pop_density": {
+   "pre_monsoon": -0.22,
+   "monsoon": 0.27
+  },
+  "nb3km_pop_density": {
+   "pre_monsoon": -0.26,
+   "monsoon": 0.17
+  },
+  "nb1km_ndvi_winter": {
+   "pre_monsoon": -0.15,
+   "monsoon": -0.47
+  },
+  "nb3km_ndvi_winter": {
+   "pre_monsoon": 0.02,
+   "monsoon": -0.3
+  },
+  "nb1km_ndvi_pre_monsoon": {
+   "pre_monsoon": -0.27,
+   "monsoon": -0.44
+  },
+  "nb3km_ndvi_pre_monsoon": {
+   "pre_monsoon": -0.06,
+   "monsoon": -0.29
+  },
+  "nb1km_ndvi_monsoon": {
+   "pre_monsoon": 0.03,
+   "monsoon": -0.49
+  },
+  "nb3km_ndvi_monsoon": {
+   "pre_monsoon": 0.12,
+   "monsoon": -0.33
+  },
+  "nb1km_ndvi_post_monsoon": {
+   "pre_monsoon": 0.07,
+   "monsoon": -0.41
+  },
+  "nb3km_ndvi_post_monsoon": {
+   "pre_monsoon": 0.18,
+   "monsoon": -0.25
+  },
+  "elev_above_3km_mean": {
+   "pre_monsoon": 0.24,
+   "monsoon": 0.03
+  },
+  "dist_water_m": {
+   "pre_monsoon": -0.03,
+   "monsoon": 0.02
+  },
+  "dist_trees_m": {
+   "pre_monsoon": 0.27,
+   "monsoon": 0.23
+  },
+  "dist_dense_built_m": {
+   "pre_monsoon": 0.18,
+   "monsoon": -0.06
+  },
+  "dist_pop_centre_m": {
+   "pre_monsoon": 0.27,
+   "monsoon": -0.07
+  }
+ }
+}

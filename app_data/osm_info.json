@@ -1,0 +1,31 @@
+{
+  "queries": {
+    "parks": "nwr[\"leisure\"~\"^(park|garden|recreation_ground|nature_reserve|playground)$\"](17.15,78.15,17.75,78.8);nwr[\"landuse\"~\"^(recreation_ground|village_green)$\"](17.15,78.15,17.75,78.8);",
+    "roads": "way[\"highway\"~\"^(motorway|trunk|primary|secondary)(_link)?$\"](17.15,78.15,17.75,78.8);",
+    "health": "nwr[\"amenity\"~\"^(hospital|clinic)$\"](17.15,78.15,17.75,78.8);",
+    "civic": "nwr[\"amenity\"~\"^(community_centre|library|townhall|marketplace)$\"](17.15,78.15,17.75,78.8);"
+  },
+  "result": {
+    "parks": {
+      "elements": 1923,
+      "kept": 1671,
+      "osm_data_timestamp": "2026-12-20T07:12:22Z"
+    },
+    "roads": {
+      "elements": 8562,
+      "kept": 8562,
+      "osm_data_timestamp": "2026-12-20T07:12:22Z"
+    },
+    "health": {
+      "elements": 1532,
+      "kept": 1532,
+      "osm_data_timestamp": "2026-12-20T07:14:31Z"
+    },
+    "civic": {
+      "elements": 277,
+      "kept": 277,
+      "osm_data_timestamp": "2026-12-20T07:15:31Z"
+    }
+  },
+  "licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+}

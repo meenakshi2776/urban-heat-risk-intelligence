@@ -1,0 +1,511 @@
+{
+ "audit": [
+  {
+   "season": "winter",
+   "year": 2019,
+   "dates": 6,
+   "valid_pct": 99.4,
+   "obs_median": 3.8,
+   "kept": true
+  },
+  {
+   "season": "winter",
+   "year": 2020,
+   "dates": 5,
+   "valid_pct": 98.9,
+   "obs_median": 3.8,
+   "kept": true
+  },
+  {
+   "season": "winter",
+   "year": 2021,
+   "dates": 5,
+   "valid_pct": 98.8,
+   "obs_median": 3.9,
+   "kept": true
+  },
+  {
+   "season": "winter",
+   "year": 2022,
+   "dates": 9,
+   "valid_pct": 98.8,
+   "obs_median": 5.7,
+   "kept": true
+  },
+  {
+   "season": "winter",
+   "year": 2023,
+   "dates": 10,
+   "valid_pct": 98.6,
+   "obs_median": 8.1,
+   "kept": true
+  },
+  {
+   "season": "winter",
+   "year": 2024,
+   "dates": 10,
+   "valid_pct": 98.8,
+   "obs_median": 7.0,
+   "kept": true
+  },
+  {
+   "season": "winter",
+   "year": 2025,
+   "dates": 9,
+   "valid_pct": 98.8,
+   "obs_median": 7.1,
+   "kept": true
+  },
+  {
+   "season": "winter",
+   "year": 2026,
+   "dates": 11,
+   "valid_pct": 98.7,
+   "obs_median": 8.6,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2019,
+   "dates": 5,
+   "valid_pct": 99.5,
+   "obs_median": 4.9,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2020,
+   "dates": 5,
+   "valid_pct": 99.5,
+   "obs_median": 4.0,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2021,
+   "dates": 6,
+   "valid_pct": 99.4,
+   "obs_median": 6.0,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2022,
+   "dates": 10,
+   "valid_pct": 99.5,
+   "obs_median": 7.0,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2023,
+   "dates": 8,
+   "valid_pct": 99.2,
+   "obs_median": 6.0,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2024,
+   "dates": 11,
+   "valid_pct": 99.5,
+   "obs_median": 9.0,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2025,
+   "dates": 9,
+   "valid_pct": 99.2,
+   "obs_median": 9.0,
+   "kept": true
+  },
+  {
+   "season": "pre_monsoon",
+   "year": 2026,
+   "dates": 11,
+   "valid_pct": 99.3,
+   "obs_median": 8.4,
+   "kept": true
+  },
+  {
+   "season": "monsoon",
+   "year": 2019,
+   "dates": 5,
+   "valid_pct": 65.3,
+   "obs_median": 1.0,
+   "kept": false
+  },
+  {
+   "season": "monsoon",
+   "year": 2020,
+   "dates": 6,
+   "valid_pct": 68.3,
+   "obs_median": 1.2,
+   "kept": false
+  },
+  {
+   "season": "monsoon",
+   "year": 2021,
+   "dates": 4,
+   "valid_pct": 79.6,
+   "obs_median": 1.1,
+   "kept": false
+  },
+  {
+   "season": "monsoon",
+   "year": 2022,
+   "dates": 9,
+   "valid_pct": 96.2,
+   "obs_median": 3.0,
+   "kept": true
+  },
+  {
+   "season": "monsoon",
+   "year": 2023,
+   "dates": 10,
+   "valid_pct": 99.5,
+   "obs_median": 3.5,
+   "kept": true
+  },
+  {
+   "season": "monsoon",
+   "year": 2024,
+   "dates": 5,
+   "valid_pct": 99.6,
+   "obs_median": 3.0,
+   "kept": true
+  },
+  {
+   "season": "monsoon",
+   "year": 2025,
+   "dates": 8,
+   "valid_pct": 96.6,
+   "obs_median": 2.2,
+   "kept": true
+  },
+  {
+   "season": "monsoon",
+   "year": 2026,
+   "dates": 8,
+   "valid_pct": 99.4,
+   "obs_median": 4.6,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2019,
+   "dates": 3,
+   "valid_pct": 98.2,
+   "obs_median": 2.0,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2020,
+   "dates": 2,
+   "valid_pct": 99.5,
+   "obs_median": 2.0,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2021,
+   "dates": 3,
+   "valid_pct": 99.4,
+   "obs_median": 2.0,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2022,
+   "dates": 4,
+   "valid_pct": 98.5,
+   "obs_median": 3.0,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2023,
+   "dates": 6,
+   "valid_pct": 99.0,
+   "obs_median": 4.0,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2024,
+   "dates": 7,
+   "valid_pct": 99.0,
+   "obs_median": 5.1,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2025,
+   "dates": 6,
+   "valid_pct": 98.7,
+   "obs_median": 4.0,
+   "kept": true
+  },
+  {
+   "season": "post_monsoon",
+   "year": 2026,
+   "dates": 6,
+   "valid_pct": 99.1,
+   "obs_median": 5.0,
+   "kept": true
+  }
+ ],
+ "years_kept": {
+  "winter": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "pre_monsoon": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "monsoon": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "post_monsoon": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ]
+ },
+ "by_season_median_over_years": {
+  "monsoon": {
+   "median_lst": 38.59,
+   "iqr": 4.29,
+   "median_ndvi": 0.41,
+   "built_minus_open": 2.04,
+   "tree_minus_open": -1.88,
+   "people_minus_area_mean": 0.74,
+   "r_ndvi_lst": -0.5,
+   "r_ndvi_lst_open": -0.46,
+   "r_ndvi_lst_built": -0.34
+  },
+  "post_monsoon": {
+   "median_lst": 34.47,
+   "iqr": 2.6,
+   "median_ndvi": 0.51,
+   "built_minus_open": 2.2,
+   "tree_minus_open": -1.32,
+   "people_minus_area_mean": 0.89,
+   "r_ndvi_lst": -0.57,
+   "r_ndvi_lst_open": -0.59,
+   "r_ndvi_lst_built": -0.32
+  },
+  "pre_monsoon": {
+   "median_lst": 42.53,
+   "iqr": 2.96,
+   "median_ndvi": 0.31,
+   "built_minus_open": -0.83,
+   "tree_minus_open": -2.51,
+   "people_minus_area_mean": -0.26,
+   "r_ndvi_lst": -0.51,
+   "r_ndvi_lst_open": -0.76,
+   "r_ndvi_lst_built": -0.28
+  },
+  "winter": {
+   "median_lst": 33.9,
+   "iqr": 2.06,
+   "median_ndvi": 0.33,
+   "built_minus_open": -0.01,
+   "tree_minus_open": -1.82,
+   "people_minus_area_mean": 0.0,
+   "r_ndvi_lst": -0.48,
+   "r_ndvi_lst_open": -0.7,
+   "r_ndvi_lst_built": -0.17
+  }
+ },
+ "by_season_range_over_years": {
+  "monsoon": {
+   "median_lst": [
+    33.69,
+    41.17
+   ],
+   "built_minus_open": [
+    1.19,
+    3.75
+   ],
+   "r_ndvi_lst_open": [
+    -0.55,
+    -0.3
+   ],
+   "r_ndvi_lst_built": [
+    -0.4,
+    -0.12
+   ],
+   "people_minus_area_mean": [
+    0.04,
+    1.53
+   ]
+  },
+  "post_monsoon": {
+   "median_lst": [
+    32.77,
+    36.32
+   ],
+   "built_minus_open": [
+    0.76,
+    3.79
+   ],
+   "r_ndvi_lst_open": [
+    -0.66,
+    -0.25
+   ],
+   "r_ndvi_lst_built": [
+    -0.44,
+    -0.11
+   ],
+   "people_minus_area_mean": [
+    0.29,
+    1.44
+   ]
+  },
+  "pre_monsoon": {
+   "median_lst": [
+    39.66,
+    45.43
+   ],
+   "built_minus_open": [
+    -3.75,
+    -0.1
+   ],
+   "r_ndvi_lst_open": [
+    -0.8,
+    -0.61
+   ],
+   "r_ndvi_lst_built": [
+    -0.38,
+    -0.25
+   ],
+   "people_minus_area_mean": [
+    -1.54,
+    -0.01
+   ]
+  },
+  "winter": {
+   "median_lst": [
+    31.64,
+    34.42
+   ],
+   "built_minus_open": [
+    -0.46,
+    3.04
+   ],
+   "r_ndvi_lst_open": [
+    -0.77,
+    -0.65
+   ],
+   "r_ndvi_lst_built": [
+    -0.24,
+    -0.03
+   ],
+   "people_minus_area_mean": [
+    -0.16,
+    1.36
+   ]
+  }
+ },
+ "cells_in_all_four_season_maps": 16506,
+ "season_map_correlation": {
+  "winter vs pre_monsoon": 0.8,
+  "winter vs monsoon": 0.6,
+  "winter vs post_monsoon": 0.75,
+  "pre_monsoon vs monsoon": 0.49,
+  "pre_monsoon vs post_monsoon": 0.52,
+  "monsoon vs post_monsoon": 0.64
+ },
+ "median_relative_lst_by_dominant_class": {
+  "winter": {
+   "built_up": 0.21,
+   "tree_cover": -1.65,
+   "cropland": 0.14,
+   "grassland": 0.56
+  },
+  "pre_monsoon": {
+   "built_up": -0.44,
+   "tree_cover": -1.5,
+   "cropland": 0.54,
+   "grassland": 1.41
+  },
+  "monsoon": {
+   "built_up": 0.85,
+   "tree_cover": -2.57,
+   "cropland": -0.36,
+   "grassland": -0.05
+  },
+  "post_monsoon": {
+   "built_up": 0.88,
+   "tree_cover": -2.11,
+   "cropland": -0.68,
+   "grassland": 0.09
+  }
+ },
+ "people_in_comparison_cells_2026": 8674031,
+ "share_of_people_in_hottest_fifth_of_cells": {
+  "winter": 14.2,
+  "pre_monsoon": 6.7,
+  "monsoon": 29.6,
+  "post_monsoon": 31.3
+ },
+ "mean_relative_lst_people_weighted": {
+  "winter": 0.13,
+  "pre_monsoon": -0.5,
+  "monsoon": 0.61,
+  "post_monsoon": 0.73
+ },
+ "median_ndvi_open_land_vs_built_up": {
+  "winter": {
+   "open_land": 0.377,
+   "built_up": 0.215
+  },
+  "pre_monsoon": {
+   "open_land": 0.367,
+   "built_up": 0.233
+  },
+  "monsoon": {
+   "open_land": 0.508,
+   "built_up": 0.287
+  },
+  "post_monsoon": {
+   "open_land": 0.593,
+   "built_up": 0.303
+  }
+ },
+ "cells_open_land_and_built_up_over_75": {
+  "open_land": 7362,
+  "built_up": 3918
+ },
+ "mean_ndvi": {
+  "winter": 0.327,
+  "pre_monsoon": 0.326,
+  "monsoon": 0.435,
+  "post_monsoon": 0.487
+ }
+}
