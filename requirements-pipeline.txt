@@ -12,3 +12,6 @@ shap>=0.46
 matplotlib>=3.9
 reportlab>=4.2
 pytest>=8
+pystac-client>=0.8
+planetary-computer>=1.0
+nbformat>=5
