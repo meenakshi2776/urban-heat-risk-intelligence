@@ -45,3 +45,10 @@ def test_residual_and_population_groups():
     assert np.allclose(eda.residual(y, x[:, None])[np.isfinite(y)], 0, atol=1e-8)
     g = eda.weighted_quantile_groups(x, np.ones(100), 10)
     assert g.min() == 1 and g.max() == 10 and (np.bincount(g)[1:] == 10).all()
+
+
+def test_group_contrast_and_too_few_cells():
+    v = np.concatenate([np.full(50, 10.0), np.full(50, 4.0)])
+    a = np.arange(100) < 50
+    assert eda.group_contrast(v, a, ~a) == 6.0
+    assert np.isnan(eda.group_contrast(v, a, np.arange(100) < 10))

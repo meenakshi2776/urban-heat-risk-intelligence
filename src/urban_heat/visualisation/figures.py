@@ -33,8 +33,9 @@ def map_panel(ax, grid, inside, cmap, vmin, vmax, title, label, fig):
     for side in ax.spines.values():
         side.set_visible(False)
     ax.set_title(title)
-    bar = fig.colorbar(image, ax=ax, shrink=0.78, pad=0.02)
-    bar.set_label(label, color=INK); bar.outline.set_visible(False)
+    if label is not None:                                  # one shared colour bar can be added by the caller instead
+        bar = fig.colorbar(image, ax=ax, shrink=0.78, pad=0.02)
+        bar.set_label(label, color=INK); bar.outline.set_visible(False)
     zoom(ax, inside)
     cells = 10_000 / 300                                   # 10 km scale bar, lower left of the view
     x0, y0 = ax.get_xlim()[0] + 4, ax.get_ylim()[0] - 4

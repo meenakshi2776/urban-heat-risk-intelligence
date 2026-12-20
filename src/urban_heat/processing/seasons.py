@@ -11,3 +11,9 @@ def season_range(season, year):
     start_year = year - 1 if first > last else year
     end_day = calendar.monthrange(year, last)[1]
     return f"{start_year}-{first:02d}-01/{year}-{last:02d}-{end_day:02d}"
+
+
+def usable(valid_pct, obs_median, min_valid=90.0, min_obs=2.0):
+    """A season-year is kept when at least 90% of boundary cells have a value and the typical
+    cell was seen clearly on at least 2 dates. Fewer than that is too weather-dependent to compare."""
+    return valid_pct >= min_valid and obs_median >= min_obs

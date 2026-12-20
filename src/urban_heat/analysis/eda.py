@@ -81,3 +81,11 @@ def weighted_quantile_groups(values, weights, groups=10):
     out = np.zeros(len(values), int)
     out[ok] = grp
     return out
+
+
+def group_contrast(values, mask_a, mask_b):
+    """Median of group A minus median of group B, from the same set of cells and dates."""
+    a, b = values[mask_a & np.isfinite(values)], values[mask_b & np.isfinite(values)]
+    if len(a) < 30 or len(b) < 30:
+        return np.nan
+    return float(np.median(a) - np.median(b))

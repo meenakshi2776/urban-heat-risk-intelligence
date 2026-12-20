@@ -44,7 +44,7 @@ Nothing here shows cause and effect.
   -0.38, and in open land -0.80.
 - Greener cells may also be wetter, irrigated, or close to water, and this data cannot separate those from the effect of plants themselves.
 
-### 4. Why built-up land looks cool
+### 4. Why built-up land looks cool (in March to May)
 | Dominant land cover | Cells | Median relative temperature | Median NDVI | Median people per sq km |
 |---|---|---|---|---|
 | Built-up | 6,437 | -0.5 | 0.25 | 13,414 |
@@ -74,8 +74,8 @@ For Phase 7, models will be tested on whole blocks of land of about 10 km or mor
 in training and score much better than it deserves.
 
 ## What this phase could not do
-- **Seasonal patterns.** Only March to May was downloaded, so I cannot show how heat varies across seasons (a question in your brief). It needs another Colab download for
-  other seasons; clear scenes are scarce in the June to September monsoon.
+- **Seasonal patterns.** This document covers March to May only. The other seasons are in `phase5b_seasons.md`, and they show that several findings here
+  (built-up land being cooler, people not living in the hottest places) are specific to the dry spring.
 - **Air temperature and weather.** ERA5-Land needs a free Copernicus account; not yet done.
 - **Ward-level comparison.** There is no ward file, so the unit is the 300 m cell.
 - **Boundary.** The boundary is an approximation (see `phase3_context.md`).
