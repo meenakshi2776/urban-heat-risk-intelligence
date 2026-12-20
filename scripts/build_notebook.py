@@ -161,3 +161,89 @@ nbf.write(nb, ROOT / "notebooks/02_landsat_yearly.ipynb")
 for source in (years_run, years_export):
     compile(source, "cell", "exec")
 print("yearly notebook built")
+
+context_module = (ROOT / "src/urban_heat/processing/context.py").read_text()
+ctx_intro = """# Phase 3: city outlines (OpenStreetMap), land cover and elevation
+Run with **Runtime > Run all**. No account is needed. Upload `context.zip` to the chat when it downloads."""
+
+ctx_osm = '''import json, zipfile, requests, geopandas as gpd, planetary_computer, pystac_client
+BBOX = [78.15, 17.15, 78.80, 17.75]
+grid = make_grid(BBOX)
+south, west, north, east = BBOX[1], BBOX[0], BBOX[3], BBOX[2]
+query = f'[out:json][timeout:180];relation["boundary"="administrative"]["name"~"Hyderabad|Cyberabad|Malkajgiri|Medchal",i]({south},{west},{north},{east});out geom;'
+elements = None
+for url in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]:
+    try:
+        elements = requests.post(url, data={"data": query}, timeout=240).json()["elements"]
+        break
+    except Exception as error:
+        print("Overpass failed at", url, type(error).__name__)
+assert elements is not None, "Overpass not reachable. Copy this message into the chat."
+
+rows = []
+for element in elements:
+    polygon = relation_polygon(element)
+    if polygon is not None:
+        tags = element.get("tags", {})
+        rows.append({"osm_id": element["id"], "name": tags.get("name"), "admin_level": tags.get("admin_level"),
+                     "geometry": polygon})
+outlines = gpd.GeoDataFrame(rows, crs="EPSG:4326")
+outlines["area_km2"] = (outlines.to_crs("EPSG:32644").area / 1e6).round(1)
+print(outlines.drop(columns="geometry").to_string())
+outlines.to_file("osm_candidates.geojson", driver="GeoJSON")'''
+
+ctx_raster = '''catalog = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1",
+                                    modifier=planetary_computer.sign_inplace)
+
+def pick(items, preferred):
+    print("asset keys:", sorted(items[0].assets))
+    key = preferred if preferred in items[0].assets else next(
+        k for k, a in items[0].assets.items() if "data" in a.roles)
+    return [i.assets[key].href for i in items]
+
+wc_items = [i for i in catalog.search(collections=["esa-worldcover"], bbox=BBOX,
+            datetime="2021-01-01/2021-12-31").items()
+            if i.properties.get("esa_worldcover:product_version") == "2.0.0"]
+dem_items = list(catalog.search(collections=["cop-dem-glo-30"], bbox=BBOX).items())
+assert wc_items and dem_items, "No land cover or elevation tiles found. Copy this message into the chat."
+print("WorldCover:", [i.id for i in wc_items]); print("DEM:", [i.id for i in dem_items])
+
+# Land cover: read at 10 m on the same edges as the 30 m grid, then summarise per 300 m cell
+grid10 = {"crs": grid["crs"], "width": grid["width"] * 3, "height": grid["height"] * 3,
+          "transform": rasterio.Affine(10, 0, grid["transform"].c, 0, -10, grid["transform"].f)}
+classes = mosaic(pick(wc_items, "map"), grid10, 0)
+classes[classes == 0] = 255
+fractions, valid = class_fractions(classes)
+del classes
+
+elevation = mosaic(pick(dem_items, "data"), grid, -9999).astype("float32")
+elevation[elevation == -9999] = np.nan
+elev_mean, _ = to_cells(elevation)
+elev_sd = np.sqrt(np.maximum(to_cells(elevation ** 2)[0] - elev_mean ** 2, 0))
+assert elev_mean.shape == (225, 234) == valid.shape, (elev_mean.shape, valid.shape)
+
+np.savez_compressed("worldcover_2021_cells.npz", valid_share=valid, **fractions)
+np.savez_compressed("elevation_cells.npz", mean=elev_mean, std=elev_sd.astype("float32"))
+for name in ["built_up", "tree_cover", "cropland", "bare_sparse", "water"]:
+    print(f"{name}: mean share {np.nanmean(fractions[name]):.3f}")
+print("elevation m (1, 50, 99 percentile):", np.nanpercentile(elev_mean, [1, 50, 99]).round(0))'''
+
+ctx_export = '''json.dump({"worldcover": [i.id for i in wc_items], "dem": [i.id for i in dem_items]},
+          open("context_sources.json", "w"), indent=2)
+with zipfile.ZipFile("context.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for name in ["osm_candidates.geojson", "worldcover_2021_cells.npz", "elevation_cells.npz", "context_sources.json"]:
+        z.write(name)
+import os
+print(f"Zip size: {os.path.getsize('context.zip') / 1e6:.1f} MB")
+from google.colab import files
+files.download("context.zip")'''
+
+nb = nbf.v4.new_notebook()
+nb.cells = [nbf.v4.new_markdown_cell(ctx_intro),
+            nbf.v4.new_code_cell("%pip install -q pystac-client planetary-computer rasterio geopandas requests")]
+nb.cells += [nbf.v4.new_code_cell(src) for src in (module, context_module, retry, ctx_osm, ctx_raster, ctx_export)]
+nbf.validate(nb)
+nbf.write(nb, ROOT / "notebooks/03_context_layers.ipynb")
+for src in (ctx_osm, ctx_raster, ctx_export):
+    compile(src, "cell", "exec")
+print("context notebook built")

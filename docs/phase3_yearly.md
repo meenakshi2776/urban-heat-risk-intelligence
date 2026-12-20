@@ -10,5 +10,4 @@ the addition of Landsat 9.
 
 Spatial pattern: correlation of cell anomalies between pairs of years is 0.49 to 0.89 (median 0.69).
 
-Open item: the run log for 2022 was not provided, so it is unconfirmed whether
-LC08_L2SP_144048_20220321 was skipped. The saved 2022 date list includes it either way.
+2022: the user reported no skipped dates, so the 21 March 2022 scene was read after retries.
