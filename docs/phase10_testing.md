@@ -10,7 +10,7 @@
 | Memory | About 600 MB resident after opening all eight pages once (free hosting limits are around 1 GB) |
 | Secrets scan | No keys, tokens or credentials in tracked files. Planetary Computer links are signed at run time in the notebooks and never stored |
 | Repository size | About 7 MB tracked; raw, interim and processed data are ignored; the app's 4 MB data pack is committed |
-| Continuous integration | `.github/workflows/tests.yml` runs lint and tests on every push (activates once the repository is on GitHub) |
+| Continuous integration | `.github/workflows/tests.yml` is configured to run lint and tests automatically on every push and pull request. Check the repository's Actions tab for the status of individual workflow runs. |
 
 ## Optimisations already in place
 The heavy work (rasters, features, models, index) runs offline and the app reads one 4 MB table; map colours are computed with vectorised numpy; cell shapes and data are cached across reruns.
