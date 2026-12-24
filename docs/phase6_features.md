@@ -1,8 +1,9 @@
 # Phase 6: features (20 December 2026)
 
 Output: `data/processed/features.parquet`, one row per 300 m cell (52,650), made by `scripts/build_features.py`
-(part 1, built and checked on real data) and `scripts/add_osm_features.py` (part 2, **waiting for the OpenStreetMap download**).
-Study area: the approximate boundary. A report with missing values and ranges is in `data/processed/features_report.json`.
+(part 1) and `scripts/add_osm_features.py` (part 2). Both feature-building steps are documented as completed
+using real data. Study area: the approximate boundary; 16,673 cells fall inside it. A report with missing
+values and ranges is in `data/processed/features_report.json`.
 
 ## Part 1: built from layers we already hold (25 features, no missing values inside the boundary)
 | Group | Features | What they mean | Source |
@@ -17,7 +18,7 @@ The cell's own land cover, NDVI, elevation and population density are already in
 Windows are circular. Near the edge of the download rectangle they use fewer cells, and distances there are upper bounds, since features outside the rectangle are unknown.
 The population-weighted centre is at cell row 114, column 119 (not a named place).
 
-## Part 2: from OpenStreetMap (9 features, pending)
+## Part 2: from OpenStreetMap (10 features, processed)
 `park_share`, `park_share_1km`, `dist_park_m` (parks, gardens, playgrounds, recreation grounds and nature reserves), `major_road_km_per_sqkm`, `dist_major_road_m`
 (motorway to secondary roads), `health_facilities_2km` and `dist_health_m` (hospitals and clinics), `civic_facilities_2km` and `dist_civic_m`
 (community centres, libraries, town halls and marketplaces).
