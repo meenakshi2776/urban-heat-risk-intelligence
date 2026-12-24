@@ -218,15 +218,18 @@ def weighted_class(score, mask=None):
     return out.to_numpy()
 
 
-def area_table(df, sn, score_col, class_col):
-    """One row per 2.4 km square area (8 x 8 cells), for the selected season."""
+def area_table(df, sn, score_col, class_col, reference_df=None):
+    """Summarise rows by 2.4 km grid square; optionally take centre coordinates from the full grid."""
     g = df.groupby("area_id")
+    ids = g.size().index
+    centres = (df if reference_df is None else reference_df).groupby("area_id")
     t = pd.DataFrame({
-        "area_id": g.size().index,
+        "area_id": ids,
         "cells": g.size().to_numpy(),
         "area_km2": (g.size() * 0.09).to_numpy().round(2),
         "people": g.people.sum().round().to_numpy(),
-        "lat": g.lat.mean().round(3).to_numpy(), "lon": g.lon.mean().round(3).to_numpy(),
+        "lat": centres.lat.mean().reindex(ids).round(3).to_numpy(),
+        "lon": centres.lon.mean().reindex(ids).round(3).to_numpy(),
         "surface_temp_rel_c": g[f"lst_rel_{sn}"].mean().round(2).to_numpy(),
         "ndvi": g[f"ndvi_{sn}"].mean().round(3).to_numpy(),
         "tree_share_pct": (g.tree_share.mean() * 100).round(1).to_numpy(),
