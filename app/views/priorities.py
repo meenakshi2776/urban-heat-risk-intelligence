@@ -27,12 +27,16 @@ tip = C.tip_series(df, [("Seasons in highest fifth", "n_top_seasons", "{:.0f} of
 C.draw_map(df, rgba, tip, key="prio_map")
 
 st.subheader("Areas to look at first")
-t = C.area_table(chosen, sn, f"hvi_{sn}", f"class_{sn}")
-t = t.sort_values("people", ascending=False).head(25).reset_index(drop=True)
+# Full-square context and selected-cell totals are kept separate.
+t = C.area_table(df, sn, f"hvi_{sn}", f"class_{sn}")
+selected_totals = chosen.groupby("area_id").agg(selected_cells=("cell_id", "size"), selected_people=("people", "sum"))
+t = t.merge(selected_totals, left_on="area_id", right_index=True, how="inner")
+t = t.sort_values("selected_people", ascending=False).head(25).reset_index(drop=True)
 t.insert(0, "order", np.arange(1, len(t) + 1))
-st.dataframe(t[["order", "area_id", "lat", "lon", "cells", "people", "tree_share_pct", "built_share_pct", "surface_temp_rel_c", "people_per_km2"]].rename(
-    columns={"area_id": "area", "tree_share_pct": "tree cover %", "built_share_pct": "built-up %", "surface_temp_rel_c": "surface temp vs median (C)"}), width="stretch", hide_index=True)
-st.caption("Areas are 2.4 km grid squares, ordered by the number of selected people in them (not by temperature).")
+st.dataframe(t[["order", "area_id", "lat", "lon", "cells", "people", "selected_cells", "selected_people", "tree_share_pct", "built_share_pct", "surface_temp_rel_c", "people_per_km2"]].rename(
+    columns={"area_id": "area", "cells": "all cells in square", "people": "all people in square", "selected_cells": "selected cells", "selected_people": "people in selected cells",
+             "tree_share_pct": "tree cover %", "built_share_pct": "built-up %", "surface_temp_rel_c": "surface temp vs median (C)"}), width="stretch", hide_index=True)
+st.caption("Coordinates and area-wide measures describe the full 2.4 km grid square. Selected-cell counts and population describe only cells matching the filters. Squares are ordered by selected population.")
 C.csv_button(t, f"priority_areas_{sn}.csv", "Download priority areas (CSV)")
 C.csv_button(chosen[["cell_id", "lat", "lon", "people", "n_top_seasons", f"driver_{sn}", f"hvi_{sn}"]], f"priority_cells_{sn}.csv", "Download selected cells (CSV)")
 
