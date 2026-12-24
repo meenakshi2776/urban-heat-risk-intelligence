@@ -8,7 +8,7 @@
 - **Spatial blocks, not random cells.** Neighbouring cells are very alike (Moran's I about 0.74), so a random split lets a model peek at the neighbours of every test cell. Land was cut into 12 km squares, five folds each holding whole squares, and training cells within 3 km of a held-out square were dropped. Every cell is predicted by a model that never saw its surroundings. Code: `src/urban_heat/models/spatial_cv.py` (tested).
 - **Random splits shown for contrast:** they give R² 0.69–0.79; spatial blocks give 0.32–0.61 for the same model (figure 8). Any figure quoted from this project is the spatial one.
 - **Three feature sets.** A = everything, including greenness (NDVI) from the same Landsat images (41 features). B = no satellite greenness at all; only land cover (WorldCover), population, terrain, neighbourhood summaries and OpenStreetMap (38). C = B without distance to the population centre (37).
-- **Baseline:** predicting the training average (R² about 0, MAE 1.45–1.71 °C).
+- **Baseline:** predicting the training average (R² about 0, MAE 1.05–1.71 °C).
 - **Models:** Linear Regression, Random Forest (150 trees), Gradient Boosting (sklearn, 200 trees), XGBoost (300 trees). Settings were fixed in advance, not tuned on the test blocks, so numbers are not inflated by tuning (and are probably slightly below what tuning would give).
 - **Hot-cell scores:** "hot" means the hottest fifth of cells (cut-off from training cells only); the predicted value is compared with the same cut-off for precision, recall and F1, and used as a score for ROC-AUC.
 
