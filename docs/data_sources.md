@@ -1,7 +1,14 @@
-# Data sources (Phase 2 review, 12 December 2026)
+# Data sources (Phase 2 review, status updated 24 December 2026)
 
-Nothing has been downloaded yet. "Checked" means confirmed from a web source during this review.
-"To confirm" items must be verified from the file metadata at download time.
+This page records the source review and the current evidence of use in the project.
+The later Phase 3 and Phase 4 reports document processing of Landsat 8/9,
+ESA WorldCover 2021, Copernicus DEM GLO-30, WorldPop R2025A, and
+OpenStreetMap-derived layers.
+
+**Repository note:** the original raw and interim acquisition files are not all
+included in GitHub. The repository contains processed outputs and a compact,
+precomputed `app_data/` package used by the dashboard. A dataset being listed
+as a candidate source does not mean it was acquired or used.
 
 ## Study area
 Core Urban Region (GHMC + Cyberabad + Malkajgiri corporations), about 2,053 sq km, 300 wards.
@@ -10,18 +17,19 @@ Core Urban Region (GHMC + Cyberabad + Malkajgiri corporations), about 2,053 sq k
 Source to follow up: Telangana G.O.Ms.No.55 of 11 February 2026 and corporation maps.
 
 ## Selected sources
-| Data | Product | Resolution | Period | Licence | Access | Status |
+| Data | Product | Resolution | Period | Licence | Access | Project status |
 |---|---|---|---|---|---|---|
-| Surface temperature, NDVI | Landsat 8/9 Collection 2 Level-2 | 30 m grid (thermal sensed at 100 m); 8 days combined | 2013 onward | USGS public domain | Planetary Computer, no account | Checked: scale 0.00341802, offset 149 K, fill 0 |
-| Land cover | ESA WorldCover v200 | 10 m | 2021 only | CC BY 4.0 | AWS open bucket or Planetary Computer | Checked |
-| Population | WorldPop R2025A (alpha) | about 100 m, annual | 2015-2030 | CC BY 4.0 | data.worldpop.org | Checked |
-| Weather | ERA5-Land | about 9 km, hourly | 1950 onward | CC BY 4.0 | Copernicus CDS, free account and API key | Checked |
-| Built-up | GHSL R2023A | 100 m | multi-year epochs | CC BY 4.0 | JRC download | To confirm |
-| Elevation | Copernicus DEM GLO-30 | 30 m | single surface model | Copernicus DEM licence | Planetary Computer | To confirm |
-| Roads, parks, water, facilities | OpenStreetMap | vector | snapshot date recorded | ODbL 1.0 | Overpass or Geofabrik | To confirm |
+| Surface temperature, NDVI | Landsat 8/9 Collection 2 Level-2 | 30 m grid (thermal sensed at 100 m); 8 days combined | 2013 onward | USGS public domain | Planetary Computer, no account | **Processed.** Yearly pre-monsoon composites and preprocessing are documented in Phase 3 and Phase 4. Scale 0.00341802, offset 149 K, fill 0. |
+| Land cover | ESA WorldCover v200 | 10 m | 2021 only | CC BY 4.0 | AWS open bucket or Planetary Computer | **Processed.** 2021 land-cover layer and derived grid features are documented in Phase 3/4. |
+| Population | WorldPop R2025A (alpha) | about 100 m, annual | 2015-2030 | CC BY 4.0 | data.worldpop.org | **Processed.** 2020 and 2026 population layers are documented in the context and preprocessing reports. |
+| Weather | ERA5-Land | about 9 km, hourly | 1950 onward | CC BY 4.0 | Copernicus CDS, free account and API key | **Candidate source; use in the current pipeline is not verified.** |
+| Built-up | GHSL R2023A | 100 m | multi-year epochs | CC BY 4.0 | JRC download | **Not downloaded** in the Phase 3 context-layer review. |
+| Elevation | Copernicus DEM GLO-30 | 30 m | single surface model | Copernicus DEM licence | Planetary Computer | **Processed.** Elevation statistics and derived grid features are documented in Phase 3/4. |
+| Roads, parks, water, facilities | OpenStreetMap | vector | snapshot date recorded | ODbL 1.0 | Overpass or Geofabrik | **Used.** OSM-derived boundary/context layers are documented; the official combined study-area boundary remains unavailable. |
 
-Missing data, geographic coverage over the study area and actual collection dates
-will be measured in Phase 3 for every layer.
+The status above distinguishes sources actually reflected in the documented
+analysis from candidates that were only reviewed. Refer to the Phase 3 and
+Phase 4 reports for coverage, processing details, and layer-specific caveats.
 
 ## Known limitations
 - Landsat observes mid-morning, not the afternoon peak, and has no routine night coverage here.
