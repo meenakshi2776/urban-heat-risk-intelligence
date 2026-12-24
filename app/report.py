@@ -37,7 +37,7 @@ def build_pdf(df, season):
     small = ParagraphStyle("s", parent=body, fontSize=8, textColor=colors.HexColor("#6b675f"))
     top = df[f"class_{season}"] == 5
     persistent = df.n_top_seasons >= 3
-    area = C.area_table(df[top], season, f"hvi_{season}", f"class_{season}").sort_values("people", ascending=False).head(10)
+    area = C.area_table(df[top], season, f"hvi_{season}", f"class_{season}", reference_df=df).sort_values("people", ascending=False).head(10)
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.8 * cm, title="Hyderabad urban heat: summary")
     el = [Paragraph("Hyderabad urban heat and cooling access", h), Paragraph(f"Summary for {C.SEASON_LABEL[season]}. Data built {C.last_updated()}; report made {date.today().isoformat()}.", small), Spacer(1, 8),
